@@ -1,0 +1,21 @@
+{
+  "name": "hayaa",
+  "env": {
+    "production": {},
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    "build": "npm run build",
+    "output_directory": "dist"
+  },
+  // Vue Router の /blog/... を直接開いても index.html を返す
+  "spa_fallback": "/index.html",
+  "backend": {
+    "auth": {
+      "appName": "hayaa",
+      // ログインできるのは backend user create で作った管理者だけ。誰でも登録できる入口は閉じる
+      "emailAndPassword": { "enabled": true, "disableSignUp": true, "minPasswordLength": 12 }
+    }
+  }
+}
