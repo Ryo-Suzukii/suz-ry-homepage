@@ -285,6 +285,318 @@ a:hover {
   color: var(--dusk);
 }
 
+/* ブログ */
+
+.block--first {
+  padding-top: clamp(6rem, 18vh, 11rem);
+}
+
+.crumb {
+  font-size: 0.9rem;
+  font-weight: 400;
+}
+
+.page-title {
+  margin: 0 0 2.4rem;
+  font-family: var(--mincho);
+  font-size: clamp(2.4rem, 7vw, 4.6rem);
+  font-weight: 800;
+  line-height: 1.25;
+  text-shadow: 0 0 40px rgba(4, 6, 12, 0.9);
+}
+
+.note {
+  color: var(--dusk);
+}
+
+.posts {
+  display: grid;
+  gap: 1.4rem;
+  margin: 0 0 2.4rem !important;
+}
+
+.posts a {
+  font-family: var(--mincho);
+  font-size: clamp(1.3rem, 2.8vw, 1.8rem);
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--star);
+  text-decoration: none;
+}
+
+.posts a:hover {
+  color: var(--amber);
+}
+
+.posts time,
+.post-list time,
+.post-date {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--dusk);
+}
+
+.post-list {
+  display: grid;
+  gap: 3.2rem;
+}
+
+.post-list a {
+  display: block;
+  color: var(--star);
+  text-decoration: none;
+}
+
+.post-list h2 {
+  margin: 0.2rem 0 0.6rem;
+  font-size: clamp(1.7rem, 3.8vw, 2.5rem);
+  color: var(--amber);
+  transition: color 0.2s;
+}
+
+.post-list a:hover h2 {
+  color: var(--star);
+}
+
+.post-list p {
+  margin: 0 auto;
+  color: var(--star);
+}
+
+.post-head {
+  margin-bottom: 3.6rem;
+}
+
+.post-head .page-title {
+  margin-bottom: 0.8rem;
+}
+
+/* 本文は読みやすさを優先して左寄せにする */
+
+.prose {
+  max-width: 38em;
+  margin: 0 auto;
+  text-align: left;
+  line-height: 2.1;
+}
+
+.prose :is(h2, h3, h4) {
+  margin: 3.2rem 0 1.2rem;
+  font-family: var(--mincho);
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+.prose h2 {
+  font-size: clamp(1.6rem, 3.4vw, 2.2rem);
+}
+
+.prose h3 {
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  color: var(--amber);
+}
+
+.block .prose p {
+  max-width: none;
+  margin: 0 0 1.4em;
+  text-wrap: pretty;
+}
+
+.block .prose :is(ul, ol) {
+  margin: 0 0 1.4em;
+  padding-left: 1.4em;
+  list-style: revert;
+}
+
+.prose blockquote {
+  margin: 0 0 1.4em;
+  padding: 0.2em 0 0.2em 1.2em;
+  border-left: 2px solid var(--rigel);
+  color: var(--dusk);
+}
+
+.prose code {
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  background: rgba(168, 197, 255, 0.12);
+  font-size: 0.88em;
+}
+
+.prose pre {
+  overflow-x: auto;
+  margin: 0 0 1.4em;
+  padding: 1.1em 1.3em;
+  border: 1px solid rgba(168, 197, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(4, 6, 12, 0.85);
+  line-height: 1.7;
+}
+
+.prose pre code {
+  padding: 0;
+  background: none;
+}
+
+.prose img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.prose hr {
+  margin: 3rem auto;
+  border: 0;
+  border-top: 1px solid rgba(169, 182, 207, 0.3);
+}
+
+/* 管理画面 */
+
+.admin {
+  max-width: 56rem;
+}
+
+.admin-form {
+  display: grid;
+  gap: 1.2rem;
+  text-align: left;
+}
+
+.admin-login {
+  max-width: 24rem;
+  margin: 0 auto;
+}
+
+.admin-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.9rem;
+  color: var(--dusk);
+  cursor: auto;
+}
+
+.admin input[type="text"],
+.admin input[type="email"],
+.admin input[type="password"],
+.admin textarea {
+  width: 100%;
+  padding: 0.6em 0.8em;
+  border: 1px solid rgba(169, 182, 207, 0.35);
+  border-radius: 6px;
+  background: rgba(4, 6, 12, 0.85);
+  color: var(--star);
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+.admin textarea {
+  min-height: 24rem;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  font-size: 0.95rem;
+  resize: vertical;
+}
+
+.admin button {
+  padding: 0.5em 1.4em;
+  border: 1px solid var(--amber);
+  border-radius: 999px;
+  background: var(--amber);
+  color: var(--night);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.admin button:disabled {
+  opacity: 0.5;
+  cursor: wait;
+}
+
+.admin .button-quiet {
+  background: transparent;
+  color: var(--star);
+  border-color: rgba(169, 182, 207, 0.5);
+}
+
+.admin .button-danger {
+  background: transparent;
+  color: #ff8f8f;
+  border-color: #ff8f8f;
+}
+
+.admin-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 1.6rem;
+}
+
+.admin-form .admin-bar {
+  justify-content: flex-start;
+  margin-bottom: 0;
+}
+
+.admin-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.admin-list button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--star);
+  font-family: var(--mincho);
+  font-size: 1.3rem;
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+
+.admin-list small {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--dusk);
+}
+
+.admin-tabs {
+  display: flex;
+  gap: 0.6rem;
+}
+
+.admin-tabs button {
+  background: transparent;
+  color: var(--dusk);
+  border-color: rgba(169, 182, 207, 0.35);
+}
+
+.admin-tabs button[aria-selected="true"] {
+  color: var(--night);
+  background: var(--rigel);
+  border-color: var(--rigel);
+}
+
+.admin-preview {
+  min-height: 24rem;
+  max-width: none;
+  margin: 0;
+  padding: 1rem 1.3rem;
+  border: 1px dashed rgba(169, 182, 207, 0.35);
+  border-radius: 6px;
+}
+
+.admin-form .admin-check {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 1rem;
+  color: var(--star);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero {
     animation: none;
