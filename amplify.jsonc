@@ -8,6 +8,8 @@
         "auth": {
           "appName": "hayaa",
           "emailAndPassword": { "enabled": true, "requireEmailVerification": true, "minPasswordLength": 12 },
+          // Google でのログインを、確認済みのメールアドレスが同じ既存のアカウントに紐づける
+          "account": { "accountLinking": { "enabled": true } },
           "socialProviders": {
             "google": {
               "clientId": "785777429579-l0lb13n3drch4geffogjdu7mplei3crv.apps.googleusercontent.com",
@@ -40,7 +42,8 @@
     "auth": {
       "appName": "hayaa",
       // 閲覧者もメールで登録できる。確認メールのリンクを開くまでログインできない
-      "emailAndPassword": { "enabled": true, "requireEmailVerification": true, "minPasswordLength": 12 }
+      "emailAndPassword": { "enabled": true, "requireEmailVerification": true, "minPasswordLength": 12 },
+      "account": { "accountLinking": { "enabled": true } }
     }
   }
 }
