@@ -11,6 +11,14 @@ export const router = createRouter({
     { path: "/blog", component: () => import("./views/BlogIndexView.vue"), meta: { title: "ブログ" } },
     { path: "/blog/:slug", component: () => import("./views/BlogPostView.vue") },
     { path: "/admin", component: () => import("./views/AdminView.vue"), meta: { title: "管理" } },
+    { path: "/login", component: () => import("./views/LoginView.vue"), meta: { title: "ログイン" } },
+    { path: "/account", component: () => import("./views/AccountView.vue"), meta: { title: "アカウント" } },
+    { path: "/privacy", component: () => import("./views/PrivacyView.vue"), meta: { title: "プライバシーポリシー" } },
+    {
+      path: "/reset-password",
+      component: () => import("./views/ResetPasswordView.vue"),
+      meta: { title: "新しいパスワード" },
+    },
     { path: "/:rest(.*)*", component: () => import("./views/NotFoundView.vue"), meta: { title: "見つかりません" } },
   ],
   scrollBehavior(to, from, saved) {

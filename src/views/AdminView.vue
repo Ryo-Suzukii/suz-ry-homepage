@@ -1,16 +1,15 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from "vue"
 
-import { backend } from "../lib/backend.js"
 import { renderMarkdown } from "../lib/markdown.js"
 import { createPost, deletePost, formatDate, getPostById, listAllPosts, updatePost } from "../lib/posts.js"
+import { loadSession, signOut as endSession } from "../lib/session.js"
 
 // checking | signed-out | not-admin | ready | failed
 const state = ref("checking")
 const message = ref("")
 const busy = ref(false)
 
-const login = reactive({ email: "", password: "" })
 const posts = ref([])
 
 const empty = () => ({ id: null, title: "", slug: "", summary: "", body: "", published: false, published_at: null })
@@ -25,17 +24,13 @@ onMounted(checkSession)
 
 async function checkSession() {
   state.value = "checking"
-  const { data, error } = await backend().auth.getSession()
-  if (error) return fail("ログイン状態を確かめられませんでした。")
-  const user = data?.session?.user
-  if (!user) {
+  // admins は RLS で自分の行しか見えない。行があれば管理者。
+  const current = await loadSession()
+  if (!current.user) {
     state.value = "signed-out"
     return
   }
-  // admins は RLS で自分の行しか見えない。行があれば管理者。
-  const admin = await backend().from("admins").select("user_id").eq("user_id", user.id).maybeSingle()
-  if (admin.error) return fail("管理者かどうかを確かめられませんでした。")
-  if (!admin.data) {
+  if (!current.isAdmin) {
     state.value = "not-admin"
     return
   }
@@ -43,21 +38,8 @@ async function checkSession() {
   await refresh()
 }
 
-async function signIn() {
-  busy.value = true
-  message.value = ""
-  const { error } = await backend().auth.signIn.email({ email: login.email, password: login.password })
-  busy.value = false
-  if (error) {
-    message.value = "メールアドレスかパスワードが違います。"
-    return
-  }
-  login.password = ""
-  await checkSession()
-}
-
 async function signOut() {
-  await backend().auth.signOut()
+  await endSession()
   editing.value = false
   state.value = "signed-out"
 }
@@ -142,18 +124,9 @@ async function remove() {
 
       <p v-if="state === 'checking'" class="note">確かめています…</p>
 
-      <form v-else-if="state === 'signed-out'" class="admin-form admin-login" @submit.prevent="signIn">
-        <label>
-          メールアドレス
-          <input v-model="login.email" type="email" autocomplete="username" required />
-        </label>
-        <label>
-          パスワード
-          <input v-model="login.password" type="password" autocomplete="current-password" required />
-        </label>
-        <button type="submit" :disabled="busy">ログイン</button>
-        <p v-if="message" class="note">{{ message }}</p>
-      </form>
+      <p v-else-if="state === 'signed-out'" class="note">
+        <RouterLink :to="{ path: '/login', query: { next: '/admin' } }">ログイン</RouterLink>してください。
+      </p>
 
       <template v-else-if="state === 'not-admin'">
         <p class="note">このアカウントには、記事を書く権限がありません。</p>

@@ -1,0 +1,46 @@
+{
+  "name": "hayaa",
+  "env": {
+    "production": {
+      // 本番だけ Google ログインを足す。Google に登録したリダイレクト URI が本番のバックエンドの URL だけなので。
+      // この auth はルートの auth を丸ごと置き換えるため、メールの設定も同じものを書く
+      "backend": {
+        "auth": {
+          "appName": "hayaa",
+          "emailAndPassword": { "enabled": true, "requireEmailVerification": true, "minPasswordLength": 12 },
+          "socialProviders": {
+            "google": {
+              "clientId": "785777429579-l0lb13n3drch4geffogjdu7mplei3crv.apps.googleusercontent.com",
+              // aws amplifygen3 var set GOOGLE_CLIENT_SECRET --secret --scope BACKEND --env production で登録済み
+              "clientSecret": "${env:GOOGLE_CLIENT_SECRET}"
+            }
+          }
+        }
+      }
+    },
+    "preview": {}
+  },
+  "deploy": {
+    "install": "npm ci",
+    // package.json の build(vite build と index.html の埋め込み)を走らせたあと、
+    // /blog 以下だけを Node サーバー(server/og.mjs)に回し、ほかは dist の静的ファイルで返す
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint server/og.mjs --route /blog --static-dir dist",
+    "output_directory": ".amplify"
+  },
+  // Vue Router の /admin などを直接開いても index.html を返す。
+  // Node サーバーと一緒に出すと spa_fallback が効かないので、ページごとに書き換える(/blog 以下は server/og.mjs が返す)
+  "routes": {
+    "/admin": { "to": "/index.html" },
+    "/login": { "to": "/index.html" },
+    "/account": { "to": "/index.html" },
+    "/reset-password": { "to": "/index.html" },
+    "/privacy": { "to": "/index.html" }
+  },
+  "backend": {
+    "auth": {
+      "appName": "hayaa",
+      // 閲覧者もメールで登録できる。確認メールのリンクを開くまでログインできない
+      "emailAndPassword": { "enabled": true, "requireEmailVerification": true, "minPasswordLength": 12 }
+    }
+  }
+}

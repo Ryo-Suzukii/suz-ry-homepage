@@ -290,3 +290,17 @@ dist
 .yarn/build-state.yml
 .yarn/install-state.gz
 .pnp.*
+
+# Amplify Gen 3
+
+.secrets/
+
+/amplify.local.json
+
+/.amplify/
+
+/server/index-html.generated.mjs
+
+# グローバルの *.sql 除外を打ち消し、マイグレーションはコミットする
+
+!/migrations/*.sql

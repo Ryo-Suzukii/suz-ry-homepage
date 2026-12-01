@@ -2,6 +2,8 @@
 import { computed, ref, watch } from "vue"
 import { useRoute } from "vue-router"
 
+import PostActions from "../components/PostActions.vue"
+import PostComments from "../components/PostComments.vue"
 import { renderMarkdown } from "../lib/markdown.js"
 import { formatDate, getPost } from "../lib/posts.js"
 import { setTitle } from "../router.js"
@@ -55,6 +57,10 @@ watch(
         </header>
         <!-- 本文は markdown-it が HTML を無効にして描画したもの -->
         <div class="prose" v-html="html" />
+        <template v-if="post.published_at">
+          <PostActions :key="`actions-${post.id}`" :post="post" />
+          <PostComments :key="`comments-${post.id}`" :post-id="post.id" />
+        </template>
       </template>
     </article>
   </main>
