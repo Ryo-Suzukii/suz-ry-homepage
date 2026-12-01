@@ -4,9 +4,25 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#04060c" />
-    <meta name="description" content="Ryo Suzuki (hayaa) のホームページ。AIエージェントをつくるエンジニアです。背景は、いまこの瞬間の本物の星空です。" />
+    <script>
+      // 本番の既定の URL(Amplify の仕様で消せない)で開かれたら、独自ドメインの同じページへ移す
+      if (location.hostname === "hayaa.amplify.app") {
+        location.replace(`https://www.hayaa.jp${location.pathname}${location.search}${location.hash}`)
+      }
+    </script>
+    <!-- og:start (server/og.mjs が記事ごとにこの間を書き換える) -->
     <title>Ryo Suzuki (hayaa)</title>
+    <meta name="description" content="Ryo Suzuki (hayaa) のホームページ。AIエージェントをつくるエンジニアです。背景は、いまこの瞬間の本物の星空です。" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ryo Suzuki (hayaa)" />
+    <meta property="og:title" content="Ryo Suzuki (hayaa)" />
+    <meta property="og:description" content="AIエージェントをつくるエンジニアです。背景は、いまこの瞬間の本物の星空です。" />
+    <meta property="og:image" content="https://www.hayaa.jp/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- og:end -->
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

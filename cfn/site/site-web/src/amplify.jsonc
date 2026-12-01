@@ -6,16 +6,18 @@
   },
   "deploy": {
     "install": "npm ci",
-    "build": "npm run build",
-    "output_directory": "dist"
+    // package.json の build(vite build と index.html の埋め込み)を走らせたあと、
+    // /blog 以下だけを Node サーバー(server/og.mjs)に回し、ほかは dist の静的ファイルで返す
+    "build": "npx @aws-amplifygen3/adapter-nodejs build --entrypoint server/og.mjs --route /blog --static-dir dist",
+    "output_directory": ".amplify"
   },
-  // Vue Router の /blog/... を直接開いても index.html を返す
+  // Vue Router の /admin などを直接開いても index.html を返す
   "spa_fallback": "/index.html",
   "backend": {
     "auth": {
       "appName": "hayaa",
-      // ログインできるのは backend user create で作った管理者だけ。誰でも登録できる入口は閉じる
-      "emailAndPassword": { "enabled": true, "disableSignUp": true, "minPasswordLength": 12 }
+      // 閲覧者もメールで登録できる。確認メールのリンクを開くまでログインできない
+      "emailAndPassword": { "enabled": true, "requireEmailVerification": true, "minPasswordLength": 12 }
     }
   }
 }
