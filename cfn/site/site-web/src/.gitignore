@@ -1,6 +1,0 @@
-.secrets/
-/amplify.local.json
-# グローバルの *.sql 除外を打ち消し、マイグレーションはコミットする
-!/migrations/*.sql
-/.amplify/
-/server/index-html.generated.mjs
