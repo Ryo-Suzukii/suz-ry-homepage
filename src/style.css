@@ -685,6 +685,11 @@ a:hover {
   color: var(--dusk);
 }
 
+.block .account-privacy {
+  margin: 0;
+  font-size: 0.8rem;
+}
+
 .account-links {
   display: flex;
   flex-wrap: wrap;

@@ -1,7 +1,23 @@
 {
   "name": "hayaa",
   "env": {
-    "production": {},
+    "production": {
+      // 本番だけ Google ログインを足す。Google に登録したリダイレクト URI が本番のバックエンドの URL だけなので。
+      // この auth はルートの auth を丸ごと置き換えるため、メールの設定も同じものを書く
+      "backend": {
+        "auth": {
+          "appName": "hayaa",
+          "emailAndPassword": { "enabled": true, "requireEmailVerification": true, "minPasswordLength": 12 },
+          "socialProviders": {
+            "google": {
+              "clientId": "785777429579-l0lb13n3drch4geffogjdu7mplei3crv.apps.googleusercontent.com",
+              // aws amplifygen3 var set GOOGLE_CLIENT_SECRET --secret --scope BACKEND --env production で登録済み
+              "clientSecret": "${env:GOOGLE_CLIENT_SECRET}"
+            }
+          }
+        }
+      }
+    },
     "preview": {}
   },
   "deploy": {
@@ -17,7 +33,8 @@
     "/admin": { "to": "/index.html" },
     "/login": { "to": "/index.html" },
     "/account": { "to": "/index.html" },
-    "/reset-password": { "to": "/index.html" }
+    "/reset-password": { "to": "/index.html" },
+    "/privacy": { "to": "/index.html" }
   },
   "backend": {
     "auth": {

@@ -139,6 +139,9 @@ async function forgot() {
           <button v-if="mode !== 'signup'" type="button" class="link-button" @click="switchMode('signup')">アカウントをつくる</button>
           <button v-if="mode === 'signin'" type="button" class="link-button" @click="switchMode('forgot')">パスワードを忘れた</button>
         </p>
+        <p class="note account-privacy">
+          アカウントで扱う情報は<RouterLink to="/privacy">プライバシーポリシー</RouterLink>にまとめています。
+        </p>
       </div>
     </section>
   </main>

@@ -13,6 +13,7 @@ export const router = createRouter({
     { path: "/admin", component: () => import("./views/AdminView.vue"), meta: { title: "管理" } },
     { path: "/login", component: () => import("./views/LoginView.vue"), meta: { title: "ログイン" } },
     { path: "/account", component: () => import("./views/AccountView.vue"), meta: { title: "アカウント" } },
+    { path: "/privacy", component: () => import("./views/PrivacyView.vue"), meta: { title: "プライバシーポリシー" } },
     {
       path: "/reset-password",
       component: () => import("./views/ResetPasswordView.vue"),
