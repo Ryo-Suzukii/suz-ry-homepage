@@ -1,4 +1,5 @@
 // 星空の描画。恒星と天の川は WebGL、星座線・月・流れ星・ラベルは 2D canvas に描く。
+import { pick as localized } from "../i18n.js"
 import {
   apply3,
   colorFromBV,
@@ -305,7 +306,7 @@ export function createSky(glCanvas, overlayCanvas, skydata) {
   // 名前のわかる明るい星と星座線
   const named = skydata.stars.map((s) => ({ ...s, dir: dirFromRaDec(s.ra, s.dec), kind: "star" }))
   const constellations = skydata.constellations.map((c) => ({
-    name: c.ja,
+    name: localized({ ja: c.ja, en: c.en }),
     at: dirFromRaDec(c.p[0], c.p[1]),
     lines: c.l.map((seg) => {
       const pts = []
@@ -432,7 +433,7 @@ export function createSky(glCanvas, overlayCanvas, skydata) {
       const p = project(planet.dir)
       if (!aboveRidge(p)) continue
       targets.push({ ...p, item: { ...planet, kind: "planet" } })
-      ctx.fillText(planet.name, p.x + 10, p.y + 4)
+      ctx.fillText(localized(planet.name), p.x + 10, p.y + 4)
     }
 
     const moon = project(bodies.moon.dir)
@@ -681,7 +682,7 @@ export function createSky(glCanvas, overlayCanvas, skydata) {
       sunAlt: altitude(bodies.sun.dir),
       moonUp: altitude(bodies.moon.dir) > 0.03,
       moonLit: bodies.moon.lit,
-      planets: bodies.planets.filter((p) => altitude(p.dir) > 0.05).map((p) => p.name),
+      planets: bodies.planets.filter((p) => altitude(p.dir) > 0.05).map((p) => localized(p.name)),
     }
   }
 

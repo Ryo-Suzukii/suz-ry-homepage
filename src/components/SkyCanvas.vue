@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue"
 
+import { intlLocale, locale, pick, t } from "../i18n.js"
 import { createSky } from "../sky/renderer.js"
 import skydata from "../sky/skydata.json"
 
@@ -34,7 +35,7 @@ let meteor = null
 let nextMeteor = 9
 let infoAt = -1
 
-const timeFormat = new Intl.DateTimeFormat("ja-JP", {
+const timeFormat = new Intl.DateTimeFormat(intlLocale, {
   timeZone: "Asia/Tokyo",
   month: "long",
   day: "numeric",
@@ -44,10 +45,10 @@ const timeFormat = new Intl.DateTimeFormat("ja-JP", {
 
 const note = computed(() => {
   const parts = []
-  if (info.sunAlt > -0.1) parts.push("昼間なので、ほんとうは太陽の光に隠れています")
-  if (info.planets.length) parts.push(`${info.planets.join("・")}が出ています`)
-  if (info.moonUp) parts.push(`月は${Math.round(info.moonLit * 100)}%が光っています`)
-  return parts.join("。")
+  if (info.sunAlt > -0.1) parts.push(t("sky.daytime"))
+  if (info.planets.length) parts.push(t("sky.planetsUp", { list: info.planets.join(t("sky.listSep")) }))
+  if (info.moonUp) parts.push(t("sky.moonLit", { pct: Math.round(info.moonLit * 100) }))
+  return parts.join(t("sky.noteSep"))
 })
 
 function shownDate() {
@@ -114,17 +115,19 @@ function frame(now) {
 
 function describe(item) {
   if (item.kind === "moon") {
-    return { title: "月", body: `いま、${Math.round(item.lit * 100)}%が照らされています。` }
+    return { title: t("sky.moon"), body: t("sky.moonTip", { pct: Math.round(item.lit * 100) }) }
   }
   if (item.kind === "planet") {
-    return { title: item.name, body: `${item.mag.toFixed(1)}等。惑星は恒星とちがって、ほとんど瞬きません。` }
+    return { title: pick(item.name), body: t("sky.planetTip", { mag: item.mag.toFixed(1) }) }
   }
   const year = shownDate().getFullYear()
   const light =
     item.ly <= 150
-      ? `いま見えているのは、${Math.round(year - item.ly)}年ごろに星を出た光です。`
-      : `いま見えているのは、およそ${item.ly.toLocaleString("ja-JP")}年前に星を出た光です。`
-  return { title: item.ja, sub: item.en, body: `地球から約${item.ly.toLocaleString("ja-JP")}光年。${light}` }
+      ? t("sky.lightYear", { year: Math.round(year - item.ly) })
+      : t("sky.lightAgo", { ly: item.ly.toLocaleString(intlLocale) })
+  const body = t("sky.starTip", { ly: item.ly.toLocaleString(intlLocale), light })
+  // 日本語では英語名を添え、英語では英語名だけを出す
+  return locale === "ja" ? { title: item.ja, sub: item.en, body } : { title: item.en, body }
 }
 
 function showTip(x, y, reach) {
@@ -241,16 +244,16 @@ onBeforeUnmount(() => {
   <div v-if="!failed" class="deck">
     <p class="deck__readout">
       <span class="deck__time">{{ info.time }}</span>
-      <span>北緯35°・東経139°から見た{{ shifted ? "空" : "いまの空" }}</span>
-      <span class="deck__hint">ドラッグで見渡せます</span>
+      <span>{{ shifted ? $t("sky.place") : $t("sky.placeNow") }}</span>
+      <span class="deck__hint">{{ $t("sky.hint") }}</span>
       <span v-if="note" class="deck__note">{{ note }}</span>
     </p>
     <div class="deck__buttons">
-      <button type="button" :aria-pressed="linesOn" @click="linesOn = !linesOn">星座線</button>
+      <button type="button" :aria-pressed="linesOn" @click="linesOn = !linesOn">{{ $t("sky.lines") }}</button>
       <button type="button" :aria-pressed="forwarding" @click="toggleForward">
-        {{ forwarding ? "時間を止める" : "時間を進める" }}
+        {{ forwarding ? $t("sky.stop") : $t("sky.forward") }}
       </button>
-      <button v-if="shifted" type="button" @click="backToNow">いまに戻る</button>
+      <button v-if="shifted" type="button" @click="backToNow">{{ $t("sky.backToNow") }}</button>
     </div>
   </div>
 </template>

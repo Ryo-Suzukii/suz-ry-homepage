@@ -6,6 +6,7 @@ import PostActions from "../components/PostActions.vue"
 import PostComments from "../components/PostComments.vue"
 import { renderMarkdown } from "../lib/markdown.js"
 import { formatDate, getPost } from "../lib/posts.js"
+import { t } from "../i18n.js"
 import { setTitle } from "../router.js"
 
 const route = useRoute()
@@ -22,12 +23,12 @@ watch(
     const { data, error } = await getPost(slug)
     if (error) {
       state.value = "failed"
-      setTitle("ブログ")
+      setTitle(t("title.blog"))
       return
     }
     post.value = data
     state.value = data ? "ready" : "missing"
-    setTitle(data ? data.title : "見つかりません")
+    setTitle(data ? data.title : t("title.notFound"))
   },
   { immediate: true },
 )
@@ -36,15 +37,13 @@ watch(
 <template>
   <main class="page">
     <article class="block block--first">
-      <p class="crumb"><RouterLink to="/blog">ブログ</RouterLink></p>
+      <p class="crumb"><RouterLink to="/blog">{{ $t("title.blog") }}</RouterLink></p>
 
-      <p v-if="state === 'loading'" class="note">読み込んでいます…</p>
-      <p v-else-if="state === 'failed'" class="note">
-        記事を読み込めませんでした。しばらくしてから開き直してください。
-      </p>
+      <p v-if="state === 'loading'" class="note">{{ $t("common.loading") }}</p>
+      <p v-else-if="state === 'failed'" class="note">{{ $t("blog.loadFailed") }}</p>
       <template v-else-if="state === 'missing'">
-        <h1 class="page-title">見つかりません</h1>
-        <p class="note">この記事はありません。</p>
+        <h1 class="page-title">{{ $t("title.notFound") }}</h1>
+        <p class="note">{{ $t("blog.missing") }}</p>
       </template>
 
       <template v-else>
@@ -53,7 +52,7 @@ watch(
           <p v-if="post.published_at" class="post-date">
             <time :datetime="post.published_at">{{ formatDate(post.published_at) }}</time>
           </p>
-          <p v-else class="post-date">下書き</p>
+          <p v-else class="post-date">{{ $t("blog.draft") }}</p>
         </header>
         <!-- 本文は markdown-it が HTML を無効にして描画したもの -->
         <div class="prose" v-html="html" />

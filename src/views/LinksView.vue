@@ -7,7 +7,7 @@ import { socials } from "../data/profile.js"
     <section class="block block--first social">
       <h1 class="qr__name">Ryo Suzuki</h1>
       <p class="qr__handle">hayaa</p>
-      <p class="social__lead">船の世界で、<wbr />AIエージェントをつくっています。</p>
+      <p class="social__lead">{{ $t("home.leadA") }}<wbr />{{ $t("home.leadB") }}</p>
 
       <ul class="social__list">
         <li v-for="item in socials" :key="item.name">
@@ -18,7 +18,7 @@ import { socials } from "../data/profile.js"
         </li>
       </ul>
 
-      <p class="social__home"><RouterLink to="/">ホームページを見る</RouterLink></p>
+      <p class="social__home"><RouterLink to="/">{{ $t("links.home") }}</RouterLink></p>
     </section>
   </main>
 </template>

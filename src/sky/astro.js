@@ -62,11 +62,11 @@ export function transpose3(m) {
 }
 
 const PLANETS = [
-  { body: Body.Mercury, name: "水星", color: [0.92, 0.88, 0.82] },
-  { body: Body.Venus, name: "金星", color: [1.0, 0.98, 0.9] },
-  { body: Body.Mars, name: "火星", color: [1.0, 0.62, 0.42] },
-  { body: Body.Jupiter, name: "木星", color: [1.0, 0.93, 0.8] },
-  { body: Body.Saturn, name: "土星", color: [1.0, 0.9, 0.68] },
+  { body: Body.Mercury, name: { ja: "水星", en: "Mercury" }, color: [0.92, 0.88, 0.82] },
+  { body: Body.Venus, name: { ja: "金星", en: "Venus" }, color: [1.0, 0.98, 0.9] },
+  { body: Body.Mars, name: { ja: "火星", en: "Mars" }, color: [1.0, 0.62, 0.42] },
+  { body: Body.Jupiter, name: { ja: "木星", en: "Jupiter" }, color: [1.0, 0.93, 0.8] },
+  { body: Body.Saturn, name: { ja: "土星", en: "Saturn" }, color: [1.0, 0.9, 0.68] },
 ]
 
 function bodyDir(body, time) {
@@ -80,7 +80,7 @@ export function solarSystem(date) {
   return {
     sun: { dir: bodyDir(Body.Sun, time) },
     moon: {
-      name: "月",
+      name: { ja: "月", en: "Moon" },
       dir: bodyDir(Body.Moon, time),
       lit: Illumination(Body.Moon, time).phase_fraction,
     },

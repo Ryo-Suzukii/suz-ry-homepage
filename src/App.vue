@@ -9,14 +9,14 @@ const route = useRoute()
 
 <template>
   <SkyCanvas />
-  <nav class="account-nav" aria-label="アカウント">
+  <nav class="account-nav" :aria-label="$t('nav.label')">
     <template v-if="session.ready">
       <RouterLink v-if="session.user" to="/account">{{ displayName(session.user) }}</RouterLink>
       <RouterLink
         v-else-if="route.path !== '/login'"
         :to="{ path: '/login', query: route.path === '/' ? {} : { next: route.fullPath } }"
       >
-        ログイン
+        {{ $t("nav.login") }}
       </RouterLink>
     </template>
   </nav>

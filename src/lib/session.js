@@ -1,5 +1,6 @@
 import { reactive } from "vue"
 
+import { t } from "../i18n.js"
 import { backend } from "./backend.js"
 
 // ログイン状態をページ間で共有する。
@@ -30,7 +31,7 @@ export async function signOut() {
 }
 
 export function displayName(user) {
-  return user?.name?.trim() || user?.email?.split("@")[0] || "名無し"
+  return user?.name?.trim() || user?.email?.split("@")[0] || t("common.anonymous")
 }
 
 // ログイン後に戻るページ。サイト内のパスだけを受け付ける。

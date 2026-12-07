@@ -35,8 +35,8 @@ onBeforeUnmount(() => {
       <h1 class="qr__name">Ryo Suzuki</h1>
       <p class="qr__handle">hayaa</p>
       <!-- qrcode が生成した SVG -->
-      <div class="qr__code" role="img" aria-label="www.hayaa.jp/links を開く QR コード" v-html="svg" />
-      <p class="note">読み取ると、SNS へのリンクが開きます</p>
+      <div class="qr__code" role="img" :aria-label="$t('qr.label')" v-html="svg" />
+      <p class="note">{{ $t("qr.caption") }}</p>
       <p class="qr__url">www.hayaa.jp/links</p>
     </section>
   </main>
