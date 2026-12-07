@@ -36,7 +36,9 @@
     "/login": { "to": "/index.html" },
     "/account": { "to": "/index.html" },
     "/reset-password": { "to": "/index.html" },
-    "/privacy": { "to": "/index.html" }
+    "/privacy": { "to": "/index.html" },
+    "/qr": { "to": "/index.html" },
+    "/links": { "to": "/index.html" }
   },
   "backend": {
     "auth": {

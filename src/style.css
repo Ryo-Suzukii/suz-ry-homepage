@@ -847,6 +847,101 @@ a:hover {
   resize: vertical;
 }
 
+/* QR コード(/qr)と SNS のリンク(/links) */
+
+.qr,
+.social {
+  max-width: 28rem;
+}
+
+.qr__name {
+  margin: 0;
+  font-family: var(--mincho);
+  font-size: clamp(2.6rem, 11vw, 4.2rem);
+  font-weight: 800;
+  line-height: 1.1;
+  text-shadow: 0 0 40px rgba(4, 6, 12, 0.9);
+}
+
+.block .qr__handle {
+  margin: 0.4rem 0 2.4rem;
+  font-family: var(--mincho);
+  font-size: 1.3rem;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: var(--amber);
+}
+
+.qr__code {
+  width: min(78vw, 20rem);
+  margin: 0 auto 1.6rem;
+  padding: 0;
+  border-radius: 14px;
+  overflow: hidden;
+  background: #ffffff;
+  box-shadow: 0 0 60px rgba(168, 197, 255, 0.18);
+}
+
+.qr__code svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.block .qr__url {
+  font-size: 0.85rem;
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  color: var(--dusk);
+}
+
+.block .social__lead {
+  margin-bottom: 2.6rem;
+  font-family: var(--mincho);
+  word-break: keep-all;
+}
+
+.social__list {
+  display: grid;
+  gap: 1rem;
+  margin: 0 0 2.6rem !important;
+}
+
+.social__list a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.4rem;
+  border: 1px solid rgba(169, 182, 207, 0.35);
+  border-radius: 14px;
+  background: rgba(4, 6, 12, 0.7);
+  color: var(--star);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s;
+}
+
+.social__list a:hover {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+
+.social__name {
+  font-family: var(--mincho);
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.social__id {
+  font-size: 0.85rem;
+  font-weight: 400;
+  color: var(--dusk);
+}
+
+.block .social__home {
+  font-size: 0.9rem;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero {
     animation: none;

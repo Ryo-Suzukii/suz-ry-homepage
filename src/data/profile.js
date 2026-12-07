@@ -42,6 +42,12 @@ export const tools = [
   { kind: "そのほか", items: "Arc、Raycast、Obsidian、BetterTouchTool" },
 ]
 
+// /links(QR コードを読み取った人が開くページ)に並べる SNS
+export const socials = [
+  { name: "LinkedIn", id: "ryo-suzukii", url: "https://www.linkedin.com/in/ryo-suzukii" },
+  { name: "X", id: "@Hayaa_6211", url: "https://x.com/Hayaa_6211" },
+]
+
 export const links = [
   { name: "GitHub", id: "Ryo-Suzukii", url: "https://github.com/Ryo-Suzukii" },
   { name: "X", id: "@Hayaa_6211", url: "https://x.com/Hayaa_6211" },

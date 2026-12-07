@@ -13,6 +13,8 @@ export const router = createRouter({
     { path: "/admin", component: () => import("./views/AdminView.vue"), meta: { title: "管理" } },
     { path: "/login", component: () => import("./views/LoginView.vue"), meta: { title: "ログイン" } },
     { path: "/account", component: () => import("./views/AccountView.vue"), meta: { title: "アカウント" } },
+    { path: "/qr", component: () => import("./views/QrView.vue"), meta: { title: "QR コード" } },
+    { path: "/links", component: () => import("./views/LinksView.vue"), meta: { title: "リンク" } },
     { path: "/privacy", component: () => import("./views/PrivacyView.vue"), meta: { title: "プライバシーポリシー" } },
     {
       path: "/reset-password",
