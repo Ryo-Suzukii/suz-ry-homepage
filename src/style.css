@@ -927,9 +927,18 @@ a:hover {
 }
 
 .social__name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
   font-family: var(--mincho);
   font-size: 1.5rem;
   font-weight: 800;
+}
+
+.social-icon {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
 }
 
 .social__id {
