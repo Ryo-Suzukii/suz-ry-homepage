@@ -2,6 +2,7 @@
 import { computed, reactive, ref } from "vue"
 import { useRoute, useRouter } from "vue-router"
 
+import { t } from "../i18n.js"
 import { backend } from "../lib/backend.js"
 import { loadSession, safeNext } from "../lib/session.js"
 
@@ -37,7 +38,7 @@ async function google() {
   })
   if (error || !data?.url) {
     busy.value = false
-    message.value = "Google でのログインを始められませんでした。"
+    message.value = t("login.googleFailed")
     return
   }
   location.assign(data.url)
@@ -51,8 +52,8 @@ async function signIn() {
   if (error) {
     message.value =
       error.code === "EMAIL_NOT_VERIFIED"
-        ? "メールアドレスの確認が済んでいません。届いたメールのリンクを開いてください。"
-        : "メールアドレスかパスワードが違います。"
+        ? t("login.notVerified")
+        : t("login.wrong")
     return
   }
   form.password = ""
@@ -73,14 +74,14 @@ async function signUp() {
   if (error) {
     message.value =
       error.code === "PASSWORD_TOO_SHORT"
-        ? "パスワードは 12 文字以上にしてください。"
+        ? t("login.tooShort")
         : error.code === "INVALID_EMAIL"
-          ? "メールアドレスの形が正しくありません。"
-          : "登録できませんでした。"
+          ? t("login.invalidEmail")
+          : t("login.signupFailed")
     return
   }
   form.password = ""
-  done.value = `${form.email} に確認メール(英語)を送りました。メールのリンクを開くと登録が終わります。`
+  done.value = t("login.signupSent", { email: form.email })
 }
 
 async function forgot() {
@@ -89,7 +90,7 @@ async function forgot() {
   await backend().auth.requestPasswordReset({ email: form.email, redirectTo: `${location.origin}/reset-password` })
   busy.value = false
   // 登録の有無を明かさないため、結果にかかわらず同じ案内を出す
-  done.value = `${form.email} が登録済みなら、パスワードを設定し直すメール(英語)を送りました。`
+  done.value = t("login.forgotSent", { email: form.email })
 }
 </script>
 
@@ -97,29 +98,31 @@ async function forgot() {
   <main class="page">
     <section class="block block--first account">
       <p class="crumb"><RouterLink to="/">Ryo Suzuki</RouterLink></p>
-      <h1 class="page-title">{{ mode === "signup" ? "アカウントをつくる" : mode === "forgot" ? "パスワードの再設定" : "ログイン" }}</h1>
+      <h1 class="page-title">
+        {{ mode === "signup" ? $t("login.titleSignup") : mode === "forgot" ? $t("login.titleForgot") : $t("login.titleSignin") }}
+      </h1>
 
-      <p v-if="route.query.verified" class="note">メールアドレスを確認しました。ログインしてください。</p>
+      <p v-if="route.query.verified" class="note">{{ $t("login.verified") }}</p>
 
       <div class="account-form">
         <template v-if="mode !== 'forgot' && googleEnabled">
-          <button type="button" class="button-google" :disabled="busy" @click="google">Google でログイン</button>
-          <p class="account-or">または</p>
+          <button type="button" class="button-google" :disabled="busy" @click="google">{{ $t("login.google") }}</button>
+          <p class="account-or">{{ $t("login.or") }}</p>
         </template>
 
         <p v-if="done" class="note">{{ done }}</p>
 
         <form v-else @submit.prevent="mode === 'signup' ? signUp() : mode === 'forgot' ? forgot() : signIn()">
           <label v-if="mode === 'signup'">
-            表示名(コメントに出ます)
+            {{ $t("login.name") }}
             <input v-model="form.name" type="text" maxlength="50" autocomplete="nickname" required />
           </label>
           <label>
-            メールアドレス
+            {{ $t("login.email") }}
             <input v-model="form.email" type="email" autocomplete="email" required />
           </label>
           <label v-if="mode !== 'forgot'">
-            パスワード{{ mode === "signup" ? "(12 文字以上)" : "" }}
+            {{ $t("login.password") }}{{ mode === "signup" ? $t("login.passwordRule") : "" }}
             <input
               v-model="form.password"
               type="password"
@@ -129,19 +132,19 @@ async function forgot() {
             />
           </label>
           <button type="submit" :disabled="busy">
-            {{ mode === "signup" ? "登録する" : mode === "forgot" ? "メールを送る" : "ログイン" }}
+            {{ mode === "signup" ? $t("login.submitSignup") : mode === "forgot" ? $t("login.submitForgot") : $t("login.submitSignin") }}
           </button>
           <p v-if="message" class="note">{{ message }}</p>
         </form>
 
         <p class="account-links">
-          <button v-if="mode !== 'signin'" type="button" class="link-button" @click="switchMode('signin')">ログインへ</button>
-          <button v-if="mode !== 'signup'" type="button" class="link-button" @click="switchMode('signup')">アカウントをつくる</button>
-          <button v-if="mode === 'signin'" type="button" class="link-button" @click="switchMode('forgot')">パスワードを忘れた</button>
+          <button v-if="mode !== 'signin'" type="button" class="link-button" @click="switchMode('signin')">{{ $t("login.toSignin") }}</button>
+          <button v-if="mode !== 'signup'" type="button" class="link-button" @click="switchMode('signup')">{{ $t("login.toSignup") }}</button>
+          <button v-if="mode === 'signin'" type="button" class="link-button" @click="switchMode('forgot')">{{ $t("login.toForgot") }}</button>
         </p>
-        <p class="note account-privacy">
-          アカウントで扱う情報は<RouterLink to="/privacy">プライバシーポリシー</RouterLink>にまとめています。
-        </p>
+        <i18n-t keypath="login.privacy" tag="p" class="note account-privacy" scope="global">
+          <template #link><RouterLink to="/privacy">{{ $t("login.privacyLink") }}</RouterLink></template>
+        </i18n-t>
       </div>
     </section>
   </main>

@@ -1,6 +1,7 @@
 <script setup>
 import { computed, onMounted, reactive, ref } from "vue"
 
+import { t } from "../i18n.js"
 import { renderMarkdown } from "../lib/markdown.js"
 import { createPost, deletePost, formatDate, getPostById, listAllPosts, updatePost } from "../lib/posts.js"
 import { loadSession, signOut as endSession } from "../lib/session.js"
@@ -46,7 +47,7 @@ async function signOut() {
 
 async function refresh() {
   const { data, error } = await listAllPosts()
-  if (error) return fail("記事の一覧を読み込めませんでした。")
+  if (error) return fail(t("admin.listFailed"))
   posts.value = data
 }
 
@@ -65,7 +66,7 @@ function startNew() {
 async function edit(id) {
   const { data, error } = await getPostById(id)
   if (error) {
-    message.value = "記事を開けませんでした。"
+    message.value = t("admin.openFailed")
     return
   }
   Object.assign(draft, data, { published: !!data.published_at })
@@ -76,8 +77,8 @@ async function edit(id) {
 
 async function save() {
   message.value = ""
-  if (!draft.title.trim()) return (message.value = "タイトルを入れてください。")
-  if (!SLUG.test(draft.slug)) return (message.value = "URL は半角英小文字・数字・ハイフンで書いてください(例: first-post)。")
+  if (!draft.title.trim()) return (message.value = t("admin.needTitle"))
+  if (!SLUG.test(draft.slug)) return (message.value = t("admin.badSlug"))
 
   const fields = {
     title: draft.title.trim(),
@@ -93,21 +94,21 @@ async function save() {
   busy.value = false
   if (error) {
     message.value =
-      error.code === "WRITE_CONFLICT" ? "同じ URL の記事がすでにあります。" : "保存できませんでした。"
+      error.code === "WRITE_CONFLICT" ? t("admin.slugTaken") : t("admin.saveFailed")
     return
   }
   Object.assign(draft, data, { published: !!data.published_at })
-  message.value = "保存しました。"
+  message.value = t("common.saved")
   await refresh()
 }
 
 async function remove() {
-  if (!draft.id || !window.confirm(`「${draft.title}」を削除します。元に戻せません。`)) return
+  if (!draft.id || !window.confirm(t("admin.confirmDelete", { title: draft.title }))) return
   busy.value = true
   const { error } = await deletePost(draft.id)
   busy.value = false
   if (error) {
-    message.value = "削除できませんでした。"
+    message.value = t("common.deleteFailed")
     return
   }
   editing.value = false
@@ -120,72 +121,74 @@ async function remove() {
   <main class="page">
     <section class="block block--first admin">
       <p class="crumb"><RouterLink to="/">Ryo Suzuki</RouterLink></p>
-      <h1 class="page-title">管理</h1>
+      <h1 class="page-title">{{ $t("title.admin") }}</h1>
 
-      <p v-if="state === 'checking'" class="note">確かめています…</p>
+      <p v-if="state === 'checking'" class="note">{{ $t("common.checking") }}</p>
 
-      <p v-else-if="state === 'signed-out'" class="note">
-        <RouterLink :to="{ path: '/login', query: { next: '/admin' } }">ログイン</RouterLink>してください。
-      </p>
+      <i18n-t v-else-if="state === 'signed-out'" keypath="admin.signInFirst" tag="p" class="note" scope="global">
+        <template #login>
+          <RouterLink :to="{ path: '/login', query: { next: '/admin' } }">{{ $t("common.login") }}</RouterLink>
+        </template>
+      </i18n-t>
 
       <template v-else-if="state === 'not-admin'">
-        <p class="note">このアカウントには、記事を書く権限がありません。</p>
-        <button type="button" class="button-quiet" @click="signOut">ログアウト</button>
+        <p class="note">{{ $t("admin.notAdmin") }}</p>
+        <button type="button" class="button-quiet" @click="signOut">{{ $t("common.logout") }}</button>
       </template>
 
       <p v-else-if="state === 'failed'" class="note">{{ message }}</p>
 
       <template v-else-if="!editing">
         <div class="admin-bar">
-          <button type="button" @click="startNew">新しい記事</button>
-          <button type="button" class="button-quiet" @click="signOut">ログアウト</button>
+          <button type="button" @click="startNew">{{ $t("admin.newPost") }}</button>
+          <button type="button" class="button-quiet" @click="signOut">{{ $t("common.logout") }}</button>
         </div>
         <p v-if="message" class="note">{{ message }}</p>
-        <p v-if="!posts.length" class="note">まだ記事はありません。</p>
+        <p v-if="!posts.length" class="note">{{ $t("blog.none") }}</p>
         <ul class="admin-list">
           <li v-for="post in posts" :key="post.id">
             <button type="button" @click="edit(post.id)">{{ post.title }}</button>
-            <small>{{ post.published_at ? `公開 ${formatDate(post.published_at)}` : "下書き" }}</small>
+            <small>{{ post.published_at ? $t("admin.published", { date: formatDate(post.published_at) }) : $t("blog.draft") }}</small>
           </li>
         </ul>
       </template>
 
       <form v-else class="admin-form" @submit.prevent="save">
         <div class="admin-bar">
-          <button type="button" class="button-quiet" @click="editing = false">一覧へ戻る</button>
-          <RouterLink v-if="draft.id" :to="`/blog/${draft.slug}`" target="_blank">ページを開く</RouterLink>
+          <button type="button" class="button-quiet" @click="editing = false">{{ $t("admin.back") }}</button>
+          <RouterLink v-if="draft.id" :to="`/blog/${draft.slug}`" target="_blank">{{ $t("admin.openPage") }}</RouterLink>
         </div>
 
         <label>
-          タイトル
+          {{ $t("admin.postTitle") }}
           <input v-model="draft.title" type="text" maxlength="200" required />
         </label>
         <label>
-          URL(/blog/ のあと)
+          {{ $t("admin.slug") }}
           <input v-model="draft.slug" type="text" placeholder="first-post" pattern="[a-z0-9]+(-[a-z0-9]+)*" required />
         </label>
         <label>
-          ひとこと(一覧に出る説明)
+          {{ $t("admin.summary") }}
           <input v-model="draft.summary" type="text" maxlength="300" />
         </label>
 
         <div class="admin-tabs" role="tablist">
-          <button type="button" role="tab" :aria-selected="tab === 'write'" @click="tab = 'write'">書く</button>
+          <button type="button" role="tab" :aria-selected="tab === 'write'" @click="tab = 'write'">{{ $t("admin.write") }}</button>
           <button type="button" role="tab" :aria-selected="tab === 'preview'" @click="tab = 'preview'">
-            プレビュー
+            {{ $t("admin.preview") }}
           </button>
         </div>
-        <textarea v-if="tab === 'write'" v-model="draft.body" rows="24" spellcheck="false" placeholder="Markdown で書きます" />
+        <textarea v-if="tab === 'write'" v-model="draft.body" rows="24" spellcheck="false" :placeholder="$t('admin.bodyPlaceholder')" />
         <div v-else class="prose admin-preview" v-html="preview" />
 
         <label class="admin-check">
           <input v-model="draft.published" type="checkbox" />
-          公開する
+          {{ $t("admin.publish") }}
         </label>
 
         <div class="admin-bar">
-          <button type="submit" :disabled="busy">保存</button>
-          <button v-if="draft.id" type="button" class="button-danger" :disabled="busy" @click="remove">削除</button>
+          <button type="submit" :disabled="busy">{{ $t("common.save") }}</button>
+          <button v-if="draft.id" type="button" class="button-danger" :disabled="busy" @click="remove">{{ $t("common.delete") }}</button>
         </div>
         <p v-if="message" class="note">{{ message }}</p>
       </form>

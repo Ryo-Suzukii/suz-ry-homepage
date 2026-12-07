@@ -2,6 +2,7 @@
 import { ref } from "vue"
 import { useRoute } from "vue-router"
 
+import { t } from "../i18n.js"
 import { backend } from "../lib/backend.js"
 
 const route = useRoute()
@@ -19,8 +20,8 @@ async function save() {
   if (error) {
     message.value =
       error.code === "PASSWORD_TOO_SHORT"
-        ? "パスワードは 12 文字以上にしてください。"
-        : "設定できませんでした。リンクの期限(1 時間)が切れているかもしれません。"
+        ? t("reset.tooShort")
+        : t("reset.failed")
     return
   }
   done.value = true
@@ -31,20 +32,20 @@ async function save() {
   <main class="page">
     <section class="block block--first account">
       <p class="crumb"><RouterLink to="/">Ryo Suzuki</RouterLink></p>
-      <h1 class="page-title">新しいパスワード</h1>
+      <h1 class="page-title">{{ $t("title.resetPassword") }}</h1>
 
       <div class="account-form">
-        <p v-if="!token" class="note">リンクが正しくありません。メールのリンクから開いてください。</p>
+        <p v-if="!token" class="note">{{ $t("reset.badLink") }}</p>
         <template v-else-if="done">
-          <p class="note">パスワードを設定しました。</p>
-          <p><RouterLink to="/login">ログインへ</RouterLink></p>
+          <p class="note">{{ $t("reset.done") }}</p>
+          <p><RouterLink to="/login">{{ $t("reset.toLogin") }}</RouterLink></p>
         </template>
         <form v-else @submit.prevent="save">
           <label>
-            新しいパスワード(12 文字以上)
+            {{ $t("reset.password") }}
             <input v-model="password" type="password" minlength="12" autocomplete="new-password" required />
           </label>
-          <button type="submit" :disabled="busy">設定する</button>
+          <button type="submit" :disabled="busy">{{ $t("reset.submit") }}</button>
           <p v-if="message" class="note">{{ message }}</p>
         </form>
       </div>

@@ -1,3 +1,4 @@
+import { intlLocale } from "../i18n.js"
 import { backend } from "./backend.js"
 
 const LIST_COLUMNS = "id, slug, title, summary, published_at"
@@ -44,7 +45,7 @@ export async function deletePost(id) {
   return backend().from("posts").delete().eq("id", id).select()
 }
 
-const dateFormat = new Intl.DateTimeFormat("ja-JP", {
+const dateFormat = new Intl.DateTimeFormat(intlLocale, {
   timeZone: "Asia/Tokyo",
   year: "numeric",
   month: "long",

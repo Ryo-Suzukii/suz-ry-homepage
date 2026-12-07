@@ -15,7 +15,9 @@
     "@aws-amplifygen3/postgrest-js": "1.0.0",
     "astronomy-engine": "^2.1.19",
     "markdown-it": "14.3.3",
+    "qrcode": "1.5.4",
     "vue": "^3.5.13",
+    "vue-i18n": "11.4.26",
     "vue-router": "4.6.5"
   },
   "devDependencies": {

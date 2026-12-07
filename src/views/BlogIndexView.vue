@@ -21,13 +21,11 @@ onMounted(async () => {
   <main class="page">
     <section class="block block--first">
       <p class="crumb"><RouterLink to="/">Ryo Suzuki</RouterLink></p>
-      <h1 class="page-title">ブログ</h1>
+      <h1 class="page-title">{{ $t("title.blog") }}</h1>
 
-      <p v-if="state === 'loading'" class="note">読み込んでいます…</p>
-      <p v-else-if="state === 'failed'" class="note">
-        記事を読み込めませんでした。しばらくしてから開き直してください。
-      </p>
-      <p v-else-if="!posts.length" class="note">まだ記事はありません。</p>
+      <p v-if="state === 'loading'" class="note">{{ $t("common.loading") }}</p>
+      <p v-else-if="state === 'failed'" class="note">{{ $t("blog.loadFailed") }}</p>
+      <p v-else-if="!posts.length" class="note">{{ $t("blog.none") }}</p>
 
       <ul v-else class="post-list">
         <li v-for="post in posts" :key="post.id">
