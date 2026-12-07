@@ -1,4 +1,5 @@
 <script setup>
+import SocialIcon from "../components/SocialIcon.vue"
 import { socials } from "../data/profile.js"
 </script>
 
@@ -12,7 +13,7 @@ import { socials } from "../data/profile.js"
       <ul class="social__list">
         <li v-for="item in socials" :key="item.name">
           <a :href="item.url" rel="noopener">
-            <span class="social__name">{{ item.name }}</span>
+            <span class="social__name"><SocialIcon :name="item.icon" />{{ item.name }}</span>
             <span class="social__id">{{ item.id }}</span>
           </a>
         </li>
